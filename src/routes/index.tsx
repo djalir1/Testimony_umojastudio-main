@@ -133,7 +133,7 @@ function Index() {
                 placeholder="Tubwire uko byakugendekeye…" aria-label="Igitekerezo cyawe"
                 className="w-full resize-none rounded-2xl border bg-input/40 px-5 py-4 text-base leading-relaxed placeholder:text-muted-foreground/70 outline-none transition-all duration-300 focus:border-primary/60 focus:bg-input/70 focus:ring-4 focus:ring-primary/15" />
 
-              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Izina ryawe (si ngombwa)" aria-label="Izina ryawe"
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Izina ryawe (niba ubishaka)" aria-label="Izina ryawe"
                 className="w-full rounded-2xl border bg-input/40 px-5 py-3.5 outline-none placeholder:text-muted-foreground/70 transition-all duration-300 focus:border-primary/60 focus:ring-4 focus:ring-primary/15" />
 
               {error && <p className="text-sm text-destructive text-center">{error}</p>}
