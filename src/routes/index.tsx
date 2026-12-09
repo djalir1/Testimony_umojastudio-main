@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ubuhamya — Umoja Studio" },
+      { title: "Tubwire — Umoja Studio" },
       { name: "description", content: "Tubwire uko serivisi ya Umoja Studio yakugendekeye." },
-      { property: "og:title", content: "Ubuhamya — Umoja Studio" },
+      { property: "og:title", content: "Tubwire — Umoja Studio" },
       { property: "og:description", content: "Tubwire uko serivisi yagenze." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -31,7 +31,7 @@ function buildWhatsAppUrl(rating: number, text: string, name: string) {
     .join("\n");
   const message = [
     "*UMOJA STUDIO*",
-    "_Ubuhamya bushya bw'umukiriya_",
+    "_Igitekerezo gishya cy'umukiriya_",
     "",
     `*Amanota:* ${stars}  ${rating}/5 · ${labels[rating]}`,
     `*Uwatanze:* ${name.trim() || "Atazwi"}`,
@@ -89,7 +89,7 @@ function Index() {
           <img src="/umoja-logo.jpeg" alt="Ikirango cya Umoja Studio" width={80} height={80}
             className="mx-auto mb-5 h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover ring-1 ring-primary/40 shadow-card" />
           <p className="text-xs uppercase tracking-[0.35em] text-primary mb-4">UMOJA STUDIO</p>
-          <h1 id="testimony-title" className="font-display text-5xl sm:text-7xl leading-none">Ubuhamya</h1>
+          <h1 id="testimony-title" className="font-display text-5xl sm:text-7xl leading-none">Tubwire</h1>
           <p className="mt-4 font-display italic text-xl sm:text-2xl text-muted-foreground">Serivisi yagenze ite?</p>
         </header>
 
@@ -101,15 +101,15 @@ function Index() {
                   <path className="animate-draw" d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
               </div>
-              <p className="font-display text-2xl sm:text-3xl">Urakoze gutanga ubuhamya bwawe!</p>
-              <p className="mt-3 text-sm text-muted-foreground">Ubuhamya bwawe bufunguka kuri WhatsApp — kanda “Ohereza” gusa.</p>
+              <p className="font-display text-2xl sm:text-3xl">Urakoze ku gitekerezo cyawe!</p>
+              <p className="mt-3 text-sm text-muted-foreground">Igitekerezo cyawe gifunguka kuri WhatsApp — kanda “Ohereza” gusa.</p>
               {waUrl && (
                 <a href={waUrl} target="_blank" rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cta">
                   Ongera ufungure WhatsApp
                 </a>
               )}
-              <button onClick={reset} className="mt-8 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline transition-colors">Andika ubundi buhamya</button>
+              <button onClick={reset} className="mt-8 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline transition-colors">Andika ikindi gitekerezo</button>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-8">
@@ -130,7 +130,7 @@ function Index() {
               </div>
 
               <textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} maxLength={1000}
-                placeholder="Tubwire uko byakugendekeye…" aria-label="Ubuhamya bwawe"
+                placeholder="Tubwire uko byakugendekeye…" aria-label="Igitekerezo cyawe"
                 className="w-full resize-none rounded-2xl border bg-input/40 px-5 py-4 text-base leading-relaxed placeholder:text-muted-foreground/70 outline-none transition-all duration-300 focus:border-primary/60 focus:bg-input/70 focus:ring-4 focus:ring-primary/15" />
 
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Izina ryawe (si ngombwa)" aria-label="Izina ryawe"
@@ -139,7 +139,7 @@ function Index() {
               {error && <p className="text-sm text-destructive text-center">{error}</p>}
 
               <button type="submit" className="group w-full rounded-full bg-primary text-primary-foreground py-4 font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cta active:translate-y-0">
-                Ohereza ubuhamya
+                Ohereza igitekerezo
                 <span className="inline-block ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
               </button>
             </form>
