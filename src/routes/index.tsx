@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Testimony — Umoja Studio" },
-      { name: "description", content: "Share how your Umoja Studio photography or studio session went." },
-      { property: "og:title", content: "Testimony — Umoja Studio" },
-      { property: "og:description", content: "Tell us how the service was." },
+      { title: "Ubuhamya — Umoja Studio" },
+      { name: "description", content: "Tubwire uko serivisi ya Umoja Studio yakugendekeye." },
+      { property: "og:title", content: "Ubuhamya — Umoja Studio" },
+      { property: "og:description", content: "Tubwire uko serivisi yagenze." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const labels = ["", "Poor", "Fair", "Good", "Great", "Exceptional"];
+const labels = ["", "Mbi", "Biraciriritse", "Byiza", "Byiza cyane", "Indashyikirwa"];
 
 // WhatsApp number that receives testimonies (international format, digits only).
 const WHATSAPP_NUMBER = "250788394590";
@@ -31,10 +31,10 @@ function buildWhatsAppUrl(rating: number, text: string, name: string) {
     .join("\n");
   const message = [
     "*UMOJA STUDIO*",
-    "_New client testimony_",
+    "_Ubuhamya bushya bw'umukiriya_",
     "",
-    `*Rating:* ${stars}  ${rating}/5 · ${labels[rating]}`,
-    `*From:* ${name.trim() || "Anonymous"}`,
+    `*Amanota:* ${stars}  ${rating}/5 · ${labels[rating]}`,
+    `*Uwatanze:* ${name.trim() || "Atazwi"}`,
     "",
     quoted,
   ].join("\n");
@@ -68,8 +68,8 @@ function Index() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!rating) return setError("Please choose a star rating.");
-    if (text.trim().length < 3) return setError("Please share a few words about your experience.");
+    if (!rating) return setError("Hitamo umubare w'inyenyeri.");
+    if (text.trim().length < 3) return setError("Andika amagambo make ku byo wabonye.");
     setError("");
     const url = buildWhatsAppUrl(rating, text, name);
     setWaUrl(url);
@@ -86,11 +86,11 @@ function Index() {
     <main className="min-h-dvh bg-glow flex items-center justify-center px-4 py-10 sm:px-5 sm:py-20">
       <section ref={ref} aria-labelledby="testimony-title" className={`w-full max-w-xl ${visible ? "animate-rise" : ""}`}>
         <header className="text-center mb-8 sm:mb-10">
-          <img src="/umoja-logo.jpeg" alt="Umoja Studio logo" width={80} height={80}
+          <img src="/umoja-logo.jpeg" alt="Ikirango cya Umoja Studio" width={80} height={80}
             className="mx-auto mb-5 h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover ring-1 ring-primary/40 shadow-card" />
           <p className="text-xs uppercase tracking-[0.35em] text-primary mb-4">UMOJA STUDIO</p>
-          <h1 id="testimony-title" className="font-display text-5xl sm:text-7xl leading-none">Testimony</h1>
-          <p className="mt-4 font-display italic text-xl sm:text-2xl text-muted-foreground">How was the service?</p>
+          <h1 id="testimony-title" className="font-display text-5xl sm:text-7xl leading-none">Ubuhamya</h1>
+          <p className="mt-4 font-display italic text-xl sm:text-2xl text-muted-foreground">Serivisi yagenze ite?</p>
         </header>
 
         <div className="rounded-3xl border bg-card backdrop-blur-xl shadow-card p-5 sm:p-10">
@@ -101,22 +101,22 @@ function Index() {
                   <path className="animate-draw" d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
               </div>
-              <p className="font-display text-2xl sm:text-3xl">Thank you for sharing your experience!</p>
-              <p className="mt-3 text-sm text-muted-foreground">Your testimony opens in WhatsApp — just tap send.</p>
+              <p className="font-display text-2xl sm:text-3xl">Urakoze gutanga ubuhamya bwawe!</p>
+              <p className="mt-3 text-sm text-muted-foreground">Ubuhamya bwawe bufunguka kuri WhatsApp — kanda “Ohereza” gusa.</p>
               {waUrl && (
                 <a href={waUrl} target="_blank" rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cta">
-                  Open WhatsApp again
+                  Ongera ufungure WhatsApp
                 </a>
               )}
-              <button onClick={reset} className="mt-8 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline transition-colors">Write another</button>
+              <button onClick={reset} className="mt-8 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline transition-colors">Andika ubundi buhamya</button>
             </div>
           ) : (
             <form onSubmit={submit} className="space-y-8">
               <div className="text-center">
-                <div className="flex justify-center gap-0.5 sm:gap-1.5" role="radiogroup" aria-label="Star rating" onMouseLeave={() => setHover(0)}>
+                <div className="flex justify-center gap-0.5 sm:gap-1.5" role="radiogroup" aria-label="Amanota mu nyenyeri" onMouseLeave={() => setHover(0)}>
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                    <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`Inyenyeri ${n}`}
                       onMouseEnter={() => setHover(n)}
                       onClick={() => { setRating(n); setPopKey((k) => k + 1); setError(""); }}
                       className="p-1 rounded-full transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -130,16 +130,16 @@ function Index() {
               </div>
 
               <textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} maxLength={1000}
-                placeholder="Tell us about your experience…" aria-label="Your testimony"
+                placeholder="Tubwire uko byakugendekeye…" aria-label="Ubuhamya bwawe"
                 className="w-full resize-none rounded-2xl border bg-input/40 px-5 py-4 text-base leading-relaxed placeholder:text-muted-foreground/70 outline-none transition-all duration-300 focus:border-primary/60 focus:bg-input/70 focus:ring-4 focus:ring-primary/15" />
 
-              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Your name (optional)" aria-label="Your name"
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Izina ryawe (si ngombwa)" aria-label="Izina ryawe"
                 className="w-full rounded-2xl border bg-input/40 px-5 py-3.5 outline-none placeholder:text-muted-foreground/70 transition-all duration-300 focus:border-primary/60 focus:ring-4 focus:ring-primary/15" />
 
               {error && <p className="text-sm text-destructive text-center">{error}</p>}
 
               <button type="submit" className="group w-full rounded-full bg-primary text-primary-foreground py-4 font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cta active:translate-y-0">
-                Share Testimony
+                Ohereza ubuhamya
                 <span className="inline-block ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
               </button>
             </form>
