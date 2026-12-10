@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
       { title: "Tubwire — Umoja Studio" },
       { name: "description", content: "Tubwire uko serivisi ya Umoja Studio yakugendekeye." },
       { property: "og:title", content: "Tubwire — Umoja Studio" },
-      { property: "og:description", content: "Uko wakiriye service wahawe." },
+      { property: "og:description", content: "Ese wanyuzwe na service wahawe?" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -20,9 +20,9 @@ type Lang = "rw" | "en";
 const t = {
   rw: {
     title: "Tubwire",
-    subtitle: "Uko wakiriye service wahawe",
+    subtitle: "Ese wanyuzwe na service wahawe?",
     logoAlt: "Ikirango cya Umoja Studio",
-    placeholder: "Tubwire uko byakugendekeye…",
+    placeholder: "Tubwire uko wakiriye service…",
     messageLabel: "Igitekerezo cyawe",
     rateLabel: "Duhe amanota",
     starsGroup: "Amanota mu nyenyeri",
@@ -41,9 +41,9 @@ const t = {
   },
   en: {
     title: "Tell us",
-    subtitle: "How was the service you received?",
+    subtitle: "Were you satisfied with the service you received?",
     logoAlt: "Umoja Studio logo",
-    placeholder: "Tell us about your experience…",
+    placeholder: "Tell us how you found the service…",
     messageLabel: "Your feedback",
     rateLabel: "Rate us",
     starsGroup: "Star rating",
